@@ -11,7 +11,10 @@ A 3d-printed terminal shroud can be installed to further reduce the risk of shor
 
 TODO picture of mounted power board.
 
-Mount the control board some place convenient to the operator. Typically, this will mean a vertical installation
+Before mounting the control board, run through the calibration steps in section 1.3. We will need to take a measurement off the
+back of the control board.
+
+After calibrating, mount the control board some place convenient to the operator. Typically, this will mean a vertical installation
 so the OLED display is easily visible. The two push buttons should be below the display with the knob to the right. 
 The power and control boards will be connected with the 12-pin ribbon cable, so use that as a gauge for finding a
 a suitable mounting location for the control board.
@@ -49,3 +52,77 @@ offboard 12V regulator and the loads will be powered on.
 
 ⚠️ If the battery is disconnected abruptly, the whole system will immediately lose power. This can corrupt the RPi SD card.
 
+## 1.3 Calibration
+
+The BBD firmware includes several user configurable values which help improve the accuracy of the measurements made
+by the system. 
+
+On the control board, enter the menu system and select "Tune" (🔘 + ↩️ + 🔘). You will see "X1 Current Sense". Scroll through
+to see all seven "tunables".
+
+* X1: Current Sense. A scaling factor for the current shunt resistor R3. It should be set to 0.04 (20 * R3)
+* X2: Current Offset. A voltage offset provided by the reference voltage U1. It should be set to 2.486
+* X3: ADC Reference. A voltage reference provided by U5. Measured from AREF (typically 4.860)
+* X4: Voltage Factor. A scaling factor for the two resistor divider networks R1+R4 and R8+R11. 
+* X5: Voltage Offset. A voltage offset for the resistor divider networks. Set this to 0.0
+* X6: Battery Factor. The same as X1, but for R36 (this may be deprecated in the future)
+* X7: Battery Offset. The same as X2, but for the battery current shunt (this may be deprecated in the future)
+
+### 1.3.1 Taking Measurements
+
+These steps require taking voltage measurements of a few test points on the power and control boards. To do this, use a multimeter
+in DC volts mode. Place the positive lead on the test point and the negative lead on a nearby ground. All of the plated mounting holes 
+are connected to ground. There is also a labelled ground strip on each board.
+
+### 1.3.2 ADC Reference (X3)
+
+This is the most critical value to get right since it affects every measurement made by the system. Once the system is powered on, 
+take a measurement of the "AREF" test point on the control board. Input this value as X3.
+
+### 1.3.3 Voltage sensors (X4, X5)
+
+In most cases this value will not need to be adjusted since we are using high precision resistors for the voltage dividers. The value
+of X4 should be set to 0.287. If different value resistors were used for assembly, calculate the value for X4 using:
+
+```
+R4 / (R1 + R4)
+```
+
+X5 should be initially set to 0.0. If there is some voltage drop through the ribbon cable, this value can be adjusted to account for
+that.
+
+### 1.3.4 Current sensors (X1, X2, X6, X7)
+
+There are two current sensors on the power board. One is for the load current (X1 and X2) and the other is for the battery current (X6 and X7).
+
+On the power board PCB, there is a test point labelled "2.4V". Measure this with a multimeter (positive lead to the test point,
+negative lead to one of the mounting hole pads as a ground reference). 
+
+Set X2 and X7 to the measured "2.4V" voltage.
+
+Set X1 and X6 to 0.04 (which should be the default value). If a different value resistor was used for R3 and R36, calculate new values
+for X1 and X6 as `R * 20`.
+
+
+# Theory of Operation
+
+## Current Sensing
+ 
+There are two current sensors on the power board. One is for the current going out to the loads and the other is for current flowing out of (or into) the battery. Both sensors are identical, but are calibrated separately to account for differences in the trace routing, assembly,
+and the tolerance of the shunt resistor.
+
+The sensor IC are INA181 current sense amplifiers. They give a fixed 20 times gain for the voltage measured across the shunt resistor.
+
+The formula used by the firmware to calculate current is Ohm's law. 
+
+```
+Measured Shunt Voltage = Current * (Shunt Resistance)
+```
+
+Since the measured voltage is the result of a 20x gain, we divide this by 20 to get the real current. The values X1 and X6 are a 
+combination of the shunt resistance and the gain multiplier.
+
+```
+X1 = 20 * R3
+X6 = 20 * R36
+```
