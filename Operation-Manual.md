@@ -103,7 +103,6 @@ Set X2 and X7 to the measured "2.4V" voltage.
 Set X1 and X6 to 0.04 (which should be the default value). If a different value resistor was used for R3 and R36, calculate new values
 for X1 and X6 as `R * 20`.
 
-
 # Theory of Operation
 
 ## Current Sensing
@@ -126,3 +125,63 @@ combination of the shunt resistance and the gain multiplier.
 X1 = 20 * R3
 X6 = 20 * R36
 ```
+
+# Reference
+
+## Pinouts
+
+### Control Cable
+
+J14 and J15 are used for the 12-pin ribbon cable that connects the power board to control board.
+
+| Pin | Signal | Description |
+| --- | ------ | ----------- |
+| 1   | Ground | System ground |
+| 2   | 5V     | Regulated 5V from U2 |
+| 3   | PSU    | PSU switch, active low |
+| 4   | Batt   | Battery voltage sensor |
+| 5   | BATT   | Battery switch, active low |
+| 6   | Temp   | Temperature sensor |
+| 7   | RPI    | Critical loads switch, active low |
+| 8   | Load   | Load current sensor | 
+| 9   | Ground | System ground  |
+| 10  | PSU    | PSU voltage sensor |
+| 11  | Ground | System ground  |
+| 12  | Chrg   | Battery current sensor |  
+    
+
+### RaspberryPi Cable
+
+J8 on the control board connects to pins 1 through 10 on the RaspberryPi. 
+
+| Pin | RPi signal | Control board signal |
+| --- | ---------- | -------------------- |
+| 1   | +3V3       | used for pullup of pin 5 |
+| 2   | +5V        | unused |
+| 3   | GPIO 2     | RPI_PWR (active low) |
+| 4   | +5V        | unused |
+| 5   | GPIO 3     | RPI_SHUTDOWN (active low) |
+| 6   | Ground     | Ground |
+| 7   | GPIO 4     | Reset† |
+| 8   | GPIO 14    | RXD (serial) |
+| 9   | Ground     | Ground |
+| 10  | GPIO 15    | TXD (serial) |
+
+† This pin is sometimes cut on older TARPN installations. See below for workaround instructions.
+
+
+The RPI_SHUTDOWN signal is used to trigger a shutdown of the RPi. When this signal is momentarily pulled low the RPi 
+will perform a safe shutdown. A pull-up resistor between RPi pin 5 and RPi pin 1 is used to prevent this
+signal from floating.
+
+The RPI_PWR is used to inform the control board whether or not the RPi has power. When this signal is
+low, the RPi is powered on. This signal allows the control board to determine when the RPi has powered off 
+following a safe shutdown.
+
+RXD and TXD are used for serial communication from the control board to the RPi. This is used for exporting
+telemetry from the control board.
+
+If pin 7 has been cut, a separate jumper between an unused GPIO on the RPi and the RESET line on the control 
+board will be needed. Pin 5 of the ISCP header can be used to solder one end of a jumper. When doing firmware
+uploads from the RPi, a different reset pin can be selected with the `--gpio` argument.
+
