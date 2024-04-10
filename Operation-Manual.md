@@ -1,6 +1,8 @@
 # 1. Hardware Setup
 
-## 1.1 Mounting
+## 1.1 Physical Installation
+
+### 1.1.1 Power Board Mounting
 
 Since we are dealing with large capacity DC batteries and heavy gauge wire, it is recommended to mount the two boards
 before attaching the wiring. The power board can be mounted horizontally or vertically. If mounting vertically,
@@ -9,24 +11,41 @@ This reduces the change of an arc or fire hazard if you or a cat drops a tool on
 
 A 3d-printed terminal shroud can be installed to further reduce the risk of shorting the lugs.
 
-TODO picture of mounted power board.
+TODO picture of power board. with shroud
+
+The power board can by mounted mostly flush with a surface. For installations requiring a heatsink, it is best to leave
+an inch or so of clearance behind the board to accommodate a heatsink and allow for airflow.
+
+TODO picture of 3d printed mount.
+
+### 1.1.2 Control Board Mounting
 
 Before mounting the control board, run through the calibration steps in section 1.3. We will need to take a measurement off the
-back of the control board.
+back of the control board. 
 
 After calibrating, mount the control board some place convenient to the operator. Typically, this will mean a vertical installation
 so the OLED display is easily visible. The two push buttons should be below the display with the knob to the right. 
 The power and control boards will be connected with the 12-pin ribbon cable, so use that as a gauge for finding a
 a suitable mounting location for the control board.
 
+The control board has two ribbon cables that are attached to the back of the board. It should be mounted with enough clearance 
+to insert and remove those cables.
+
 TODO picture of mounted control board.
 
-## 1.2 I/O Connections
 
-1) Connect the Power Board to Control Board using a 12-pin ribbon connector.
-2) Connect the Control Board to the RPi using a 10-pin ribbon connector.
+## 1.2 Connections
 
-## 1.2 Power Connections
+### 1.2.1 I/O Connections
+
+There are two ribbon cables employed by the system. One is a 12-pin ribbon connector between the power and control boards. 
+The other is a 10-pin connector between the control board and the Raspberry Pi.
+
+To accommodate the 10 pin ribbon connector on the RPi, pins 11 and 12 must be snipped or bent out of the way.
+
+![IMG_1835](https://github.com/tarpn/tarpn-battery-backup-deluxe/assets/55116/62586ad9-2c98-45f4-abae-aaa8377520b3)
+
+### 1.2.3 Power Connections
 
 For a typical multi-port TARPN node, 10 AWG stranded wire is recommended. Stranded wire is more flexible and easier 
 to work with. It is also what is recommended by the lug manufacturer. The stranded wire can be used directly or
