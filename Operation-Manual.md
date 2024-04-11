@@ -1,15 +1,39 @@
-# 1. Hardware Setup
+# Hardware Setup
 
-## 1.1 Physical Installation
+## Required Parts and Tools
 
-### 1.1.1 Power Board Mounting
+This guide assumes the use of 3d printed parts for mounting. Nylon standoffs and custom wooden parts are also usable. 
+
+* 1x Assembled power board
+* 1x Assembled control board
+* 1x Raspberry Pi (4b or newer) † 
+* 1x 12V to USB power module (e.g., DROK) †
+* 16-18 AWG wire and wire ferrules for USB module
+* 4x wire ferrules for ^ wire (optional)
+* 10 AWG wire for battery, power supply, and load wiring
+* 6x 10 AWG wire ferrules (optional)
+* 1x 10-pin ribbon cable
+* 1x 12-pin ribbon cable
+* 3d printed standoff for power board 
+* 3d printed [terminal guard](https://github.com/tarpn/tarpn-battery-backup-deluxe/blob/main/3d-models/TerminalGuard.stl) for power board
+* 3d printed standoff for control board
+* 4x M4 bolts and 4x M4 threaded inserts
+* 4x M3 bolts and 4x M3 threaded inserts
+
+Wire ferrules are optional, but recommended.
+
+A soldering iron is required to install the threaded inserts into the 3d printed mounts.
+
+† For TARPN installs, these parts are already present.
+
+## System Layout
 
 Since we are dealing with large capacity DC batteries and heavy gauge wire, it is recommended to mount the two boards
 before attaching the wiring. The power board can be mounted horizontally or vertically. If mounting vertically,
 it should be oriented with the terminal lugs facing down. If mounted horizontally, the lugs should face away from the operator.
 This reduces the change of an arc or fire hazard if you or a cat drops a tool on the lugs.
 
-A 3d-printed terminal shroud can be installed to further reduce the risk of shorting the lugs.
+A 3d-printed terminal guard can be installed to further reduce the risk of shorting the lugs.
 
 TODO picture of power board. with shroud
 
@@ -18,12 +42,7 @@ an inch or so of clearance behind the board to accommodate a heatsink and allow 
 
 TODO picture of 3d printed mount.
 
-### 1.1.2 Control Board Mounting
-
-Before mounting the control board, run through the calibration steps in section 1.3. We will need to take a measurement off the
-back of the control board. 
-
-After calibrating, mount the control board some place convenient to the operator. Typically, this will mean a vertical installation
+Mount the control board some place convenient to the operator. Typically, this will mean a vertical installation
 so the OLED display is easily visible. The two push buttons should be below the display with the knob to the right. 
 The power and control boards will be connected with the 12-pin ribbon cable, so use that as a gauge for finding a
 a suitable mounting location for the control board.
@@ -34,18 +53,18 @@ to insert and remove those cables.
 TODO picture of mounted control board.
 
 
-## 1.2 Connections
+## Connections
 
-### 1.2.1 I/O Connections
+### I/O Connections
 
 There are two ribbon cables employed by the system. One is a 12-pin ribbon connector between the power and control boards. 
 The other is a 10-pin connector between the control board and the Raspberry Pi.
 
 To accommodate the 10 pin ribbon connector on the RPi, pins 11 and 12 must be snipped or bent out of the way.
 
-![IMG_1835](https://github.com/tarpn/tarpn-battery-backup-deluxe/assets/55116/62586ad9-2c98-45f4-abae-aaa8377520b3)
+<img src="https://github.com/tarpn/tarpn-battery-backup-deluxe/assets/55116/62586ad9-2c98-45f4-abae-aaa8377520b3" width="480">
 
-### 1.2.3 Power Connections
+### Power Connections
 
 For a typical multi-port TARPN node, 10 AWG stranded wire is recommended. Stranded wire is more flexible and easier 
 to work with. It is also what is recommended by the lug manufacturer. The stranded wire can be used directly or
@@ -71,7 +90,11 @@ offboard 12V regulator and the loads will be powered on.
 
 ⚠️ If the battery is disconnected abruptly, the whole system will immediately lose power. This can corrupt the RPi SD card.
 
-## 1.3 Calibration
+## Calibration
+
+You will need:
+* A multimeter or volt meter
+* To dismount the control board
 
 The BBD firmware includes several user configurable values which help improve the accuracy of the measurements made
 by the system. 
@@ -87,18 +110,18 @@ to see all seven "tunables".
 * X6: Battery Factor. The same as X1, but for R36 (this may be deprecated in the future)
 * X7: Battery Offset. The same as X2, but for the battery current shunt (this may be deprecated in the future)
 
-### 1.3.1 Taking Measurements
+### Taking Measurements
 
 These steps require taking voltage measurements of a few test points on the power and control boards. To do this, use a multimeter
 in DC volts mode. Place the positive lead on the test point and the negative lead on a nearby ground. All of the plated mounting holes 
 are connected to ground. There is also a labelled ground strip on each board.
 
-### 1.3.2 ADC Reference (X3)
+### ADC Reference (X3)
 
 This is the most critical value to get right since it affects every measurement made by the system. Once the system is powered on, 
 take a measurement of the "AREF" test point on the control board. Input this value as X3.
 
-### 1.3.3 Voltage sensors (X4, X5)
+### Voltage sensors (X4, X5)
 
 In most cases this value will not need to be adjusted since we are using high precision resistors for the voltage dividers. The value
 of X4 should be set to 0.287. If different value resistors were used for assembly, calculate the value for X4 using:
@@ -110,7 +133,7 @@ R4 / (R1 + R4)
 X5 should be initially set to 0.0. If there is some voltage drop through the ribbon cable, this value can be adjusted to account for
 that.
 
-### 1.3.4 Current sensors (X1, X2, X6, X7)
+### Current sensors (X1, X2, X6, X7)
 
 There are two current sensors on the power board. One is for the load current (X1 and X2) and the other is for the battery current (X6 and X7).
 
@@ -123,6 +146,19 @@ Set X1 and X6 to 0.04 (which should be the default value). If a different value 
 for X1 and X6 as `R * 20`.
 
 # Theory of Operation
+
+## Bi-directional Power Switching
+
+The inspiration for this project was Texas Instruments publication SLVA948 [Achieve Bidirectional Control and Protection Through
+Back-to-Back Connected eFuse Devices](https://www.ti.com/lit/pdf/slva948). One or more bi-directional power switches are employed
+to control which supply is powering a load. The benefit of this approach is that the voltage sources are totally isolated when 
+their corresponding switch is open. The bi-directionality of this circuit allows for battery charging through the switch using pulse-width
+modulation (i.e., a synchronous buck converter).
+
+High powered D2PAK MOSFETs are used for their fast switching time, low "on" resistance, and good thermal properties. 
+
+In bench tests, the time to detect a power loss and switch to the battery is a little as 10s of microseconds. The majority of this
+time is actually spent in the microcontroller.
 
 ## Current Sensing
  
