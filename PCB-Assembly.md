@@ -33,12 +33,10 @@ The general sequence of assembly for the Power Board is according to height. Sho
 * Terminal Lugs 🔥
 * F1 connectors 🔥
 * U2, Q3 (TO-220)
-* Heat sink (optional)
 
 # 2. BOM
 
-The Bill-Of-Materials for Digi-Key is located at this address https://www.digikey.com/en/mylists/list/4BDBKJ7A9E. There are two
-optional parts in the BOM (heatsink and push-pins) with quantity zero.
+The Bill-Of-Materials for Digi-Key is located at this address https://www.digikey.com/en/mylists/list/4BDBKJ7A9E.
 
 Some additional parts will need to be sourced from other vendors.
 
@@ -46,10 +44,12 @@ Some additional parts will need to be sourced from other vendors.
 * 2.4" 128x64 OLED Display. Must have SPI interface and SSD1309 chipset. [Example Amazon listing](https://www.amazon.com/gp/product/B09LND6QJ1) 
 * 12 pin rectangular ribbon connector [Example Amazon listing](https://www.amazon.com/gp/product/B07FKPXML5)
 
+
 Optional parts:
-* IC sockets [Example Amazon listing](https://www.amazon.com/Glarks-122Pcs-Sockets-Adaptor-Assortment/dp/B01GOLSUAU)
-* Heatsink (in BOM)
+* 50x50mm [ATS-CPX series](https://www.digikey.com/en/products/base-product/advanced-thermal-solutions-inc/684/ATS-CPX/353184) heatsink. E.g., [ATS-CPX050050010-121-C2-R0](https://www.digikey.com/en/products/detail/advanced-thermal-solutions-inc/ATS-CPX050050010-121-C2-R0/4753993)
+* Push-pins for heatsink [ATS-HK127-R0](https://www.digikey.com/en/products/detail/advanced-thermal-solutions-inc/ATS-HK127-R0/4809539) (buy two, they come in pairs)
 * Large thermal pad for heatsink [Example Amazon listing](https://www.amazon.com/gp/product/B09DC772PR)
+* IC sockets [Example Amazon listing](https://www.amazon.com/Glarks-122Pcs-Sockets-Adaptor-Assortment/dp/B01GOLSUAU)
 
 # 3. Power Board
 
