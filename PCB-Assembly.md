@@ -1,4 +1,4 @@
-# 1. Overview
+# Overview
 
 This page describes the process of assembling the power board and control board
 
@@ -34,7 +34,7 @@ The general sequence of assembly for the Power Board is according to height. Sho
 * F1 connectors 🔥
 * U2, Q3 (TO-220)
 
-# 2. BOM
+# BOM
 
 The Bill-Of-Materials for Digi-Key is located at this address https://www.digikey.com/en/mylists/list/4BDBKJ7A9E.
 
@@ -51,9 +51,9 @@ Optional parts:
 * Large thermal pad for heatsink [Example Amazon listing](https://www.amazon.com/gp/product/B09DC772PR)
 * IC sockets [Example Amazon listing](https://www.amazon.com/Glarks-122Pcs-Sockets-Adaptor-Assortment/dp/B01GOLSUAU)
 
-# 3. Power Board
+# Power Board
 
-## 3.1 SMD Resistors R3 and R36
+## SMD Resistors R3 and R36
 
 🔥Hot Parts🔥
 
@@ -75,7 +75,7 @@ For best results, these parts should be soldered to the four pads of the footpri
 Getting this step perfect is not critical as we can fine tune the resistance in the firmware. Just be sure you haven't 
 created a solder bridge under the part between the two halves of the pad.
 
-## 3.2 MOSFETs
+## MOSFETs
 
 🔥Hot Parts🔥
 
@@ -91,7 +91,7 @@ The Power Board has a copper plane on the top and bottom, and the mosfet pads ar
 with thermal vias. It will take some time for the board to heat up sufficiently for solder to flow. Once the 
 existing solder starts to flow, apply fresh solder until adequate fillets are present all around the tab.
 
-## 3.3 MOSFET jumpers (optional)
+## MOSFET jumpers (optional)
 
 🔥Hot Parts🔥
 
@@ -103,7 +103,7 @@ power board to help form the jumpers. The jumper holes are 2.6mm which will acco
 installed, apply enough solder to create a fillet between the jumper and the mosfet leg.
 
 
-## 3.4 Through-hole Resistors
+## Through-hole Resistors
 
 Some of the resistors on the power board are high precision (0.1%)
 
