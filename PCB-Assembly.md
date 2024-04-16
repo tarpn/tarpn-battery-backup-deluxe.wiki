@@ -23,16 +23,16 @@ The general sequence of assembly for the Power Board is according to height. Sho
   * Q5 to Q6 jumper (optional) 🔥
 * Resistors, diodes, thermistor, ceramic capacitors
 * RN1
-* U7, U6, U4 (optionally, sockets for each)
+* U7, U6 (optionally, sockets for each)
+* U2 (Flush mount TO-220)
 * D2, D4, D5, D6 (LEDs)
 * TO-92 parts
-* J12 (12 pin connector)
 * J13 (Terminal screw block)
 * 12V fan connector
-* C7, C1 (electrolytic capactitors)
+* C7, C1 (electrolytic capacitors)
 * Terminal Lugs 🔥
 * F1 connectors 🔥
-* U2, Q3 (TO-220)
+* Q3 (upright TO-220)
 
 # BOM
 
@@ -43,7 +43,7 @@ Some additional parts will need to be sourced from other vendors.
 * Six (6) Terminal Lugs, part number B6A-PCB-RS from [LugsDirect](https://lugsdirect.com/IHI_HIGH_CURRENT_PCB-TERMINALS-_SELECTION_CHART2.htm)
 * 2.4" 128x64 OLED Display. Must have SPI interface and SSD1309 chipset. [Example Amazon listing](https://www.amazon.com/gp/product/B09LND6QJ1) 
 * 12 pin rectangular ribbon connector [Example Amazon listing](https://www.amazon.com/gp/product/B07FKPXML5)
-
+* 10 pin rectangular ribbon connector [Example Amazon listing](https://www.amazon.com/gp/product/B07FKMKQN2)
 
 Optional parts:
 * 50x50mm [ATS-CPX series](https://www.digikey.com/en/products/base-product/advanced-thermal-solutions-inc/684/ATS-CPX/353184) heatsink. E.g., [ATS-CPX050050010-121-C2-R0](https://www.digikey.com/en/products/detail/advanced-thermal-solutions-inc/ATS-CPX050050010-121-C2-R0/4753993)
@@ -86,7 +86,7 @@ The four DPAK mosfet are best soldered with a high temperature (750-800F) iron w
 > These instructions are intended for SMD newbies. If you have experience with surface mount assembly, feel free to follow your
 own method. 
 
-Read this step fully before beginning.
+**Read this step fully before proceeding.**
 
 Pre-heat the pad for several seconds and apply around 15mm of 0.031" solder to the pad. The solder will wick through
 the thermal vias at this point, but this is expected. The 15mm should be enough solder to fully cover the pad, but not 
@@ -118,19 +118,26 @@ installed, apply enough solder to create a fillet between the jumper and the mos
 
 ## Through-hole Resistors
 
-Some of the resistors on the power board are high precision (0.1%)
+Many different values of resistor are used on this PCB. They are also of different tolerance. The 5% tolerance 
+resistors will be tan colored, and the 0.1% tolerance resistors will be blue.
 
-* 49.9 kOhm: R1,R6,R8
-* 10 kOhm: R2,R4,R9,R11
-* 259 Ohm: R5,R10
+Assemble the 5% resistors first:
 
-These are mainly used as high precision voltage divider for accurate sensing of the temperature, voltage, and current.
+| value | references | use |
+| ----- | ---------- | --- |
+| 10k   | R2, R16, R7, R30, R25, R5 | pull-ups, pull-downs, and RC filtering |
+| 1k   | R27, R24, R15 | current limiting |
+| 470   | R29, R28, R21 | pull-downs |
+| 100   | R17 | current limiting |
 
-The remaining resistors on the power board are pull-ups, pull-downs, and current limiting resistors. These are 5% precision
-resistors.
+Next, the 0.1% resistors:
 
-* 1 kOhm: R15, R17, R24, R27
-* 10 kOhm: R16, R21, R25, R28, R29, R30
+| value | references | use |
+| ----- | ---------- | --- |
+| 49.9k   | R6 | voltage divider for TH1 |
+| 10k   | R11, R4 | voltage divider |
+| 24.9k   | R8, R1 | voltage divider  |
+
 
 ## Diodes
 
