@@ -123,57 +123,103 @@ resistors will be tan colored, and the 0.1% tolerance resistors will be blue.
 
 First, assemble the 5% resistors. There are 13 of them.
 
-| value | references | use |
+| value | reference | use |
 | ----- | ---------- | --- |
 | 10k   | R2, R16, R7, R30, R25, R5 | pull-ups, pull-downs, and RC filtering |
 | 1k   | R27, R24, R15 | current limiting |
 | 470   | R29, R28, R21 | pull-downs |
 | 100   | R17 | current limiting |
 
-Next, the 0.1% resistors. There are 5 of them.
+Next, assemble the 0.1% resistors. There are 5 of them.
 
-| value | references | use |
+| value | reference | use |
 | ----- | ---------- | --- |
 | 49.9k   | R6 | voltage divider for TH1 |
 | 10k   | R11, R4 | voltage divider |
 | 24.9k   | R8, R1 | voltage divider  |
 
+## Ceramic Capacitors
 
-## Diodes
+There are 7 100nf (0.1µF) ceramic capacitors on the power board. These are the only ceramic capacitors on
+this board. They are used as bypass capacitors and as part of RC filters.
 
-* D10
-* D1
-
-There are two diodes on the power board. They are different part numbers, so be careful not to mix them up. D10 is a 
-general recitfier diode, and D1 is a flyback diode for the fan.
+Assemble C24, C12, C13, C2, C25, C23, and C21.
 
 ## Thermistor
 
-Install TH1. Try to ensure the part is flush with the board so it can accurately read the temperature of the PCB.
+Assemble TH1. 
 
-## Ceramic Capacitors
+Try to ensure the part is flush with the board so it can accurately read the temperature of the PCB.
+This part is glass, so do not apply too much pressure to the part itself.
 
-Install the 0.1µF ceramic capators: C2, C12, C13
 
 ## Resistor Network RN1
 
-Install RN1. This resistor network is used by the status LEDs.
+The resistor network is used by the status LEDs for current limiting. It is a polarized part, so make sure the dot 
+on the part matches marking on the silk screen.
 
-## Integrated Circuits
+Assemble RN1. 
 
-There are three ICs on the power board. Two of them (U6 and U7) have the same footprint, but are different parts. IC sockets 
-can optionally be installed at this point.
+
+## DIP Integrated Circuits
+
+There are two DIP ICs on the power board. 
+
+| value | reference | use |
+| ----- | ---------- | --- |
+| MCP6004 | U6 | voltage buffer |
+| 74HC04 | U7 | logic inverter |
+
+14 pin IC sockets may be used for these ICs, but it is not required. 
+
+Assemble U6 (MCP6004). Ensure it's pin 1 indicator (half circle indent) is pointed to the _right_ 
+towards the ribbon cable connector.
+
+Assemble U7 (74HC04). Ensure it's pin 1 indicator (half circle indent) is pointed _up_ towards the
+lugs.
+
+## 5V Regulator
+
+U2 is a 5V linear regulator. It delivers power to many parts on the Power Board as well as power for the entire the Control Board 
+(through the ribbon cable). This part is installed flush with the PCB for heat dissipation. Bend the legs 90º backwards just
+below the change in width on the leg. Test fit the part on the PCB and ensure that the hole in the tab lines up with the hole on the PCB.
+
+Once properly aligned, assemble U2. Optionally fasten it to the PCB with a M3x6mm bolt
+
+## Diodes
+
+There are two diodes on the power board. Diodes are polarized parts, so make sure the band on the part (cathode) 
+matches the silk screen.
+
+Assemble D10, it is a larger DO-201 package.
+
+Assemble D1, it is a smaller DO-41 package. This part is only necessary if also installing a DC fan.
 
 ## LEDs
 
-There are four status LEDs on this board. The three green LEDs are for +12V, +5V, and RPi. The yellow LED is for Battery.
-The long leg of the resistor goes on the right where the small "+" symbol is printed.
+There are four status LEDs on this board. The three green LEDs are for +12V, +5V, and RPi. The off-color LED is for Battery.
+
+These are polarized parts, so make sure the long leg of the LED goes in the _right_ hole where the small "+" symbol is printed.
+
+Assemble D2, D4, D5 with green LEDs.
+
+Assemble D6 with an off-color LED.
 
 ## TO-92 packages
 
-There are four TO-92 parts. Three of them (Q4, Q7, Q8) are the same transistor and one is a precision voltage regulator (U1). 
-The three transistors are used to drive power mosfets which are used for 12V switching. The voltage regulator is used
-to provide a precise voltage to U4 in order to get accurate current sensing.
+There are four TO-92 parts. Three of them are an NPN transistor and one is a precision voltage regulator. They all look similar,
+so be sure to separate the voltage regulator from the transistors.
+
+These parts are all polarized. Make sure the outline of the package matches the outline on the silkscreen. 
+
+| value | reference | use |
+| ----- | ---------- | --- |
+| 2N3904 | Q4, Q7, Q8 | NPN BJT |
+| TL431B | U1 | voltage reference |
+
+Assemble Q4, Q7, Q8. Some lead-forming may be required.
+
+Assemble U1. Some lead-forming may be required.
 
 ## 12V Connectors
 
@@ -182,9 +228,12 @@ offboard DROK (or other buck converter) used by the RPi and to power an optional
 
 ![IMG_1827](https://github.com/tarpn/tarpn-battery-backup-deluxe/assets/55116/91f7b736-8dd8-4073-9ee5-28d2dc243e90)
 
-## Electrolytic Capacitors
+## Non-ceramic Capacitors
 
-Install C7 and C1.
+There is one electrolytic capacitor and one tantalum capacitor on the Power Board. They are noticeably different. Both are polarized,
+so be sure to check their markings for positive/negative.
+
+Assemble C7 and C1.
 
 ## Terminal Lugs
 
