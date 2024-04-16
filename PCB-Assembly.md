@@ -16,24 +16,6 @@ Parts and assembly steps that result in the parts getting very hot are annotated
 
 The general sequence of assembly for the Power Board is according to height. Shorter parts are assembled first.
 
-* SMD parts
-  * R3, R36 🔥
-  * Q1, Q2, Q5, Q6 🔥
-  * Q1 to Q2 jumper (optional) 🔥
-  * Q5 to Q6 jumper (optional) 🔥
-* Resistors, diodes, thermistor, ceramic capacitors
-* RN1
-* U7, U6 (optionally, sockets for each)
-* U2 (Flush mount TO-220)
-* D2, D4, D5, D6 (LEDs)
-* TO-92 parts
-* J13 (Terminal screw block)
-* 12V fan connector
-* C7, C1 (electrolytic capacitors)
-* Terminal Lugs 🔥
-* F1 connectors 🔥
-* Q3 (upright TO-220)
-
 # BOM
 
 The Bill-Of-Materials for Digi-Key is located at this address https://www.digikey.com/en/mylists/list/4BDBKJ7A9E.
@@ -221,19 +203,24 @@ Assemble Q4, Q7, Q8. Some lead-forming may be required.
 
 Assemble U1. Some lead-forming may be required.
 
+## Non-ceramic Capacitors
+
+There is one electrolytic capacitor and one tantalum capacitor on the Power Board. They are noticeably different. Both are polarized,
+but have different markings. The large electrolytic capacitor has a band indicating the negative lead. The tantalum capacitor
+has a small "+" on the positive leg. 
+
+The silkscreen for C7 and C1 indicate the positive lead with a small "+". 
+
+Assemble C7 and C1. 
+
 ## 12V Connectors
 
 Two connectors on the board provide 12V that can be switched off under low power conditions. These are used to power an 
 offboard DROK (or other buck converter) used by the RPi and to power an optional fan for cooling. 
 
+Assemble "12V RPi" and "12V Fan".
+
 ![IMG_1827](https://github.com/tarpn/tarpn-battery-backup-deluxe/assets/55116/91f7b736-8dd8-4073-9ee5-28d2dc243e90)
-
-## Non-ceramic Capacitors
-
-There is one electrolytic capacitor and one tantalum capacitor on the Power Board. They are noticeably different. Both are polarized,
-so be sure to check their markings for positive/negative.
-
-Assemble C7 and C1.
 
 ## Terminal Lugs
 
@@ -277,17 +264,28 @@ The F1 fuse footprint accepts two quick connect terminals. Insert the terminals 
 silkscreen and tack them into place from the top. This will secure the terminals well enough to fully solder from the bottom.
 When soldering, start on the pin that wasn't tacked from the top.  
 
-## TO-220 parts
+## TO-220 MOSFET
 
-There are two TO-220 parts which look the same, but are different parts. U2 is a voltage regular and Q3 is a power mosfet. 
-Take care to not mix them up, also take care to install them in the correct orientation.
+The other TO-220 part in the BOM besides the 5V regulator is Q3. It is a p-channel mosfet used for switching power on
+and off for the Raspberry PI.
 
-![IMG_1828](https://github.com/tarpn/tarpn-battery-backup-deluxe/assets/55116/e007351a-79aa-4d0b-9121-228a976ff920)
+It should be installed so that the back of the part is facing _right_ towards the ribbon cable connector. The silkscreen
+indicates this as well.
+
+Assemble Q3.
+
+## Ribbon Cable Connector
+
+A shrouded rectangular ribbon cable connector is used to ensure correct polarity of the ribbon cable that connects to the 
+Control Board. Make sure the key in the shroud matches the silkscreen.
+
+Assemble J15.
 
 ## Heatsink
 
-To accommodate high current installations, the Power Board has mounting holes for a 50mm square heatsink. 
-The hole pattern is 43mm by 43mm on center.
+This is an optional assembly step. It only applies to installations with high continuous load requirements.
+
+Mounting holes for a 50mm square heatsink are included on the power board. The hole pattern is 43mm by 43mm on center.
 
 ![Power Board Back](https://github.com/tarpn/tarpn-battery-backup-deluxe/blob/main/images/PowerBoardBackLowRes.jpg)
 
@@ -301,11 +299,44 @@ to keep the heatsink flat. A pad of at least 1mm thickness is needed. The leads 
 heatsink area should be trimmed flush with the solder fillet (not flush with the board). Trimming the leads will
 avoid having their sharp ends exposed which could pierce the thermal pad and contact the heatsink.
 
+# Control Board
 
+Assembly for the control board is relatively simple compared to the power board. Unlike the power board, the parts
+are not surrounded by large ground planes on both sides. There are interior ground pours on this 4 layer PCB, but 
+they do not wick away heat nearly as much as the exterior ground power on the power board. 
 
+In other words, we will use a lower temperature for the soldering iron for this assemble. Something around 650F 
+should be fine.
 
+Also note that some parts are assembled on the back of the board.
 
+## Resistors
 
+## Inductor
+
+## Diode
+
+## Ceramic Capacitors (not C10)
+
+## Crystal
+
+## Resistor Network
+
+## IC Socket
+
+## Tantalum Capacitor and C10
+
+## TO-92 Parts
+
+## Ribbon Cable Connectors
+
+## LED
+
+## Tactile Switches
+
+## OLED Display
+
+## Rotary Encoder
 
 
 
