@@ -83,13 +83,26 @@ created a solder bridge under the part between the two halves of the pad.
 
 The four DPAK mosfet are best soldered with a high temperature (750-800F) iron with a large tip. Hot air can be useful as well.
 
-The big pad should be pre-soldered and cleaned with alcohol or other flux remover. The solder will wick through
-the thermal vias during pre-soldering, this is normal. After pre-soldering, apply flux to the pad and solder the
-two legs. Once the legs are soldered, begin applying heat to the pad and tab. 
+> These instructions are intended for SMD newbies. If you have experience with surface mount assembly, feel free to follow your
+own method. 
 
-The Power Board has a copper plane on the top and bottom, and the mosfet pads are connected through to the back
-with thermal vias. It will take some time for the board to heat up sufficiently for solder to flow. Once the 
-existing solder starts to flow, apply fresh solder until adequate fillets are present all around the tab.
+Read this step fully before beginning.
+
+Pre-heat the pad for several seconds and apply around 15mm of 0.031" solder to the pad. The solder will wick through
+the thermal vias at this point, but this is expected. The 15mm should be enough solder to fully cover the pad, but not 
+so much that it starts collecting on the back of the board. Let the solder freeze and clean flux residue with IPA. 
+
+Apply fresh flux then place the DPAK on the pad. Using gentle pressure, hold the DPAK with tweezers as you start applying 
+heat to the junction of the tab and the pad. A bit of solder on the iron can help with heat transfer. Once the solder starts
+to flow, slowly move the iron back and forth along the tab. You should soon see all the solder on the pad melt and some bubbles
+come out the sides. At this point, hold the part in place with the tweezers and let the solder freeze. Make sure the legs are
+centered on their pads.
+
+Once the mosfet is soldered to the big pad, continue with the legs. These are much easier, just make sure you get a nice fillet
+and not a blob on the legs.
+
+When your done with this step, the board will be very hot 🔥 
+
 
 ## MOSFET jumpers (optional)
 
