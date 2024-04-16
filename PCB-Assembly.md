@@ -121,7 +121,7 @@ installed, apply enough solder to create a fillet between the jumper and the mos
 Many different values of resistor are used on this PCB. They are also of different tolerance. The 5% tolerance 
 resistors will be tan colored, and the 0.1% tolerance resistors will be blue.
 
-Assemble the 5% resistors first:
+First, assemble the 5% resistors. There are 13 of them.
 
 | value | references | use |
 | ----- | ---------- | --- |
@@ -130,7 +130,7 @@ Assemble the 5% resistors first:
 | 470   | R29, R28, R21 | pull-downs |
 | 100   | R17 | current limiting |
 
-Next, the 0.1% resistors:
+Next, the 0.1% resistors. There are 5 of them.
 
 | value | references | use |
 | ----- | ---------- | --- |
