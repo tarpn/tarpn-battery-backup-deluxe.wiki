@@ -249,8 +249,10 @@ silicone work mat works nicely for this
 ![Terminal Lug Assembly Front](https://github.com/tarpn/tarpn-battery-backup-deluxe/blob/main/images/TerminalLugAssemblyFront.jpg)
 
 Remove the bolts from the lugs and place one of them upside down on the work surface. Balance the PCB on top of it using
-some supporting material as pictured above. Heat the soldering iron to 800-850F and apply some solder to the tip. 
-Begin heating the terminal lug. This will take some time. Once the solder starts to transfer from the iron tip to the 
+some supporting material as pictured above. Heat the soldering iron to at least 750F and apply some solder to the tip. 
+Begin heating the terminal lug. This will take some time. 
+
+Once the solder starts to transfer from the iron tip to the 
 lug surface, begin heating the pad on the PCB. The terminal lug has very high thermal mass and will
 stay hot for a long time after pre-heating. Once solder begins to flow on the pad, apply around 30mm of solder (roughly
 three times the length of the pad). Drag the solder around the all edges where the terminal contacts the PCB. There should
