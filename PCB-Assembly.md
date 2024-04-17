@@ -142,7 +142,6 @@ on the part matches marking on the silk screen.
 
 Assemble RN1. 
 
-
 ## DIP Integrated Circuits
 
 There are two DIP ICs on the power board. 
@@ -312,19 +311,87 @@ Also note that some parts are assembled on the back of the board.
 
 ## Resistors
 
+Similar to the Power Board, there are many different values of resistor are used on this PCB. 
+They are also of different tolerance. The 5% tolerance resistors will be tan colored, and the 
+0.1% tolerance resistors will be blue.
+
+First, assemble the 5% resistors. There are 12 of them.
+
+| value | reference | use |
+| ----- | ---------- | --- |
+| 10k   | R14, R33, R9, R13, R32, R12 | pull-ups, pull-downs, and RC filtering |
+| 1k    | R26, R20, R10 | pull-downs, current limiting |
+| 470   | R19 | voltage divider |
+| 100   | R18 | current limiting |
+| 100k  | R31 | pull-down |
+
+
+Assemble the 12 5% resistors.
+
+Next, assemble the 0.1% resistors. There are 2 of them and they are both 10k. They are used to configure the voltage regulator U5.
+
+Assemble R22, R23. 
+
 ## Inductor
+
+There is a single axial inductor L1. It is used as part of an LC filter for the AVCC input.
+
+Assemble L1.
 
 ## Diode
 
+There is a single diode on this board, D3. It is used to allow the RST signal to reset the OLED.
+
+Assemble D3.
+
+Do not assemble D8. 
+
 ## Ceramic Capacitors (not C10)
+
+There are many ceramic capacitors used on this board which look very similar. There are 8 total. C10 is also ceramic, but it is blue
+and a bit larger. It will be assembled later.
+
+| value | reference | use |
+| ----- | ---------- | --- |
+| 100nF | C11, C3, C9, C8, C6 | bypass, filtering |
+| 10nF  | C18 | filtering |
+| 22pF  | C4, C5 | crystal |
+
+Assemble the 8 ceramic capacitors.
 
 ## Crystal
 
+There is a single 16MHz crystal. It provides a clock signal to the ATMega328p microcontroller.
+ 
+Assemble Y1. The orientation does not matter.
+
 ## Resistor Network
+
+There is a single 10k resistor network on this board, RN2. It provides pull-ups for various components.
+It is a polarized part so make sure the dot on the part matches marking on the silk screen.
+
+Assemble RN2.
 
 ## IC Socket
 
-## Tantalum Capacitor and C10
+An IC socket for U3 is highly recommended. If something ever goes wrong with programming the ATMega328p,
+the board will be bricked unless the IC can be removed.
+
+Assemble U3.
+
+## C10
+
+C10 is a larger 1uF ceramic capacitor. It is used as part of a delay circuit for the OLED reset.
+
+Assemble C10.
+
+## Tantalum Capacitor
+
+A tantalum capacitor is used as a bulk capacitor for this board. This helps stabilize the voltage which can vary 
+a bit due to the OLED. This is a polarized part. The capacitor has a small dot indicating the positive leg. The
+silkscreen also has a small "+" to indicate the positive leg.
+
+Assemble C20.
 
 ## TO-92 Parts
 
